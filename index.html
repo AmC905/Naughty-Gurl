@@ -8,13 +8,21 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
 
+<!-- 字遊手寫體 Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- 思源繁體手寫支援 -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
 
 html,body{
 margin:0;
 padding:0;
 height:100%;
-font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+font-family:'Caveat', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
 color:#fff;
 overflow-x:hidden;
 }
@@ -150,15 +158,20 @@ align-items:center;
   
 #letter p{
 opacity:0;
-transform:translateY(20px);
-filter:blur(8px);
-transition:1.6s cubic-bezier(.19,1,.22,1);
+transform:translateY(12px);
+filter:blur(3px);
+/* 改進的柔順淡入動畫 */
+transition:2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
 font-size:clamp(16px, 5vw, 28px);
-line-height:1.5;
-margin:28px 0;
+line-height:1.8;
+margin:32px 0;
 font-weight:400;
-letter-spacing:1px;
+letter-spacing:0.5px;
+/* 手寫風格的字體優化 */
+font-family:'Caveat', 'Noto Sans TC', cursive;
+font-size:26px;
+font-weight:700;
 }
 
 #letter p.show{
@@ -172,10 +185,12 @@ filter:blur(0);
 #letter a {
   color: #fff;
   text-decoration: none;
+  transition: 0.3s ease;
 }
 
 #letter a:hover {
   text-decoration: underline;
+  opacity: 0.8;
 }
 
 </style>
@@ -245,10 +260,11 @@ line.scrollIntoView({
 behavior:"smooth",
 block:"end"
 });
-},150);
+},120);
 
 i++;
-setTimeout(showLine,1600);
+/* 改進的顯示間隔，讓動畫更順暢 */
+setTimeout(showLine,2400);
 
 }
 }
